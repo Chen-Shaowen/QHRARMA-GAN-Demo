@@ -8,6 +8,7 @@
   <title>QHRARMA-GAN · Speech Demo</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <script src="assets-manifest.js" defer></script>
   <script src="demo-data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -17,10 +18,11 @@
     <p class="eyebrow">Speech decomposition &amp; synthesis</p>
     <h1>QHRARMA-GAN</h1>
     <p class="hero-description">Explore speech decompositions and compare the real and complex QHRARMA-GAN models with QHARMA-GAN.</p>
-    <p class="hero-detail">Three synthesis methods. Three pitch scales.</p>
+    <p id="hero-detail" class="hero-detail"></p>
   </header>
 
   <main id="main-content" class="demo-container">
+    <p id="site-status" class="empty-state" role="status" hidden></p>
     <div id="view-tabs" class="view-tabs" role="tablist" aria-label="Demo view">
       <button id="tab-waveforms" class="view-tab" type="button" role="tab" aria-controls="panel-waveforms" aria-selected="true" tabindex="0" data-view="waveforms">Waveform decomposition</button>
       <button id="tab-audio" class="view-tab" type="button" role="tab" aria-controls="panel-audio" aria-selected="false" tabindex="-1" data-view="audio">Audio samples</button>

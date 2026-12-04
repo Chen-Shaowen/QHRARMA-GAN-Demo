@@ -94,6 +94,9 @@ figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: 
 .audio-cell { min-width: 0; }
 .audio-player { display: block; width: 100%; min-width: 220px; height: 42px; }
 .audio-error { margin: .5rem 0 0; color: #a14242; font-size: .875rem; line-height: 1.5; }
+.unavailable { color: var(--muted); font-size: .875rem; }
+.empty-state { padding: 1rem; border: 1px solid var(--line); background: var(--surface); }
+.view-tab:disabled { cursor: default; opacity: .5; }
 .listening-note { margin-top: .9rem; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3.25rem; padding: 1.5rem 0 2.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 .site-footer a { color: #526b8b; }
