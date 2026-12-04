@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore speech waveform decompositions and compare QHRARMA-GAN and QHARMA-GAN audio samples across synthesis methods and pitch scales.">
+  <meta name="color-scheme" content="light">
+  <title>QHRARMA-GAN · Speech Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to demo</a>
+  <header class="site-header">
+    <p class="eyebrow">Speech decomposition &amp; synthesis</p>
+    <h1>QHRARMA-GAN</h1>
+    <p class="hero-description">Explore speech decompositions and compare the real and complex QHRARMA-GAN models with QHARMA-GAN.</p>
+    <p class="hero-detail">Three synthesis methods. Three pitch scales.</p>
+  </header>
+
+  <main id="main-content" class="demo-container">
+    <div id="view-tabs" class="view-tabs" role="tablist" aria-label="Demo view">
+      <button id="tab-waveforms" class="view-tab" type="button" role="tab" aria-controls="panel-waveforms" aria-selected="true" tabindex="0" data-view="waveforms">Waveform decomposition</button>
+      <button id="tab-audio" class="view-tab" type="button" role="tab" aria-controls="panel-audio" aria-selected="false" tabindex="-1" data-view="audio">Audio samples</button>
+    </div>
+
+    <section id="panel-waveforms" class="demo-panel" role="tabpanel" aria-labelledby="tab-waveforms" tabindex="0">
+      <div class="section-heading">
+        <div>
+          <h2>Waveform decomposition</h2>
+          <p class="section-description">Select a speech sample to inspect its decomposition.</p>
+        </div>
+        <span id="waveform-index" class="sample-count"></span>
+      </div>
+
+      <div class="waveform-toolbar">
+        <div class="select-field waveform-select-field">
+          <label for="waveform-select">Speech sample</label>
+          <select id="waveform-select"></select>
+        </div>
+        <div class="figure-actions">
+          <button id="zoom-waveform" class="secondary-button" type="button" aria-pressed="false">Zoom in</button>
+          <a id="open-waveform" class="secondary-button" target="_blank" rel="noopener">Open SVG</a>
+        </div>
+      </div>
+
+      <figure class="waveform-figure">
+        <div id="waveform-frame" class="waveform-frame" tabindex="0" role="region" aria-label="Speech decomposition figure">
+          <img id="waveform-image" alt="" decoding="async">
+          <p id="waveform-error" class="figure-error" role="status" hidden></p>
+        </div>
+        <figcaption>
+          <span id="waveform-caption"></span>
+          <span class="figure-format">Vector waveform · SVG</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="panel-audio" class="demo-panel" role="tabpanel" aria-labelledby="tab-audio" tabindex="0" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>Audio samples</h2>
+          <p class="section-description">Compare models and synthesis methods for the same speech and pitch scale.</p>
+        </div>
+        <button id="stop-audio" class="secondary-button" type="button">Pause all</button>
+      </div>
+
+      <div class="audio-toolbar">
+        <div class="select-field">
+          <label for="speech-select">Speech sample</label>
+          <select id="speech-select"></select>
+        </div>
+        <div class="pitch-field">
+          <span class="field-label" id="pitch-label">Pitch scale</span>
+          <div id="pitch-options" class="pitch-options" role="group" aria-label="Pitch scale"></div>
+        </div>
+      </div>
+      <p class="pitch-note">Pitch-shifted samples are pre-generated. The scale 2<sup>0</sup> preserves the original pitch.</p>
+
+      <div class="ground-truth-block">
+        <div class="ground-truth-description">
+          <p class="eyebrow">Reference</p>
+          <h3>Ground truth</h3>
+          <p id="ground-truth-caption">Original recording · unmodified pitch</p>
+        </div>
+        <div class="ground-truth-player">
+          <audio id="ground-truth-audio" class="audio-player" controls preload="none" aria-label="Ground truth recording"></audio>
+          <p id="ground-truth-error" class="audio-error" role="status" hidden></p>
+        </div>
+      </div>
+
+      <p id="audio-summary" class="current-context"></p>
+      <div id="audio-tables"></div>
+      <p id="audio-status" class="sr-only" role="status" aria-live="polite"></p>
+      <p class="listening-note">Playing a sample pauses the other players for easier comparison.</p>
+    </section>
+    <noscript><p class="noscript-message">Enable JavaScript to select waveform decompositions and audio samples.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <span>QHRARMA-GAN · Speech Demo</span>
+    <a href="https://chen-shaowen.github.io/QHARMA-GAN-Demo/" target="_blank" rel="noopener">QHARMA-GAN reference demo</a>
+  </footer>
+</body>
+</html>
